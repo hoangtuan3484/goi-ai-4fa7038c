@@ -1019,7 +1019,7 @@ summary::-webkit-details-marker { display: none; }
 <noscript><p class="shell">JavaScript is required to calculate this dashboard.</p></noscript>
 
 <script>var DATA = /* DATA:START */ {
- "updatedAt": "2026-12-01T12:30:00+07:00",
+ "updatedAt": "2026-12-01T12:41:00+07:00",
  "timezone": {
   "offsetHours": 7,
   "label": "ICT"
@@ -1098,7 +1098,8 @@ summary::-webkit-details-marker { display: none; }
    "notes": [
     "No invoice in Gmail — figures from billing page",
     "Last charge night of 30 Nov 2026: $100 paid (Visa •••• 4771)",
-    "Period Dec 1–Dec 31, 2026"
+    "Period Dec 1–Dec 31, 2026",
+    "Includes $100/month API credit (renews with the plan)"
    ],
    "source": "ChatGPT billing screenshot Dec 1, 2026 (auto-renews Dec 31, 2026); price help.openai.com Pro tiers; card confirmed by user Nov 9, 2026"
   },
@@ -1373,18 +1374,20 @@ summary::-webkit-details-marker { display: none; }
    "name": "OpenAI API",
    "logo": "openai",
    "class": "api",
-   "label": "Free trial",
+   "label": "API credit (Pro)",
    "currency": "USD",
-   "left": 0,
-   "cap": null,
-   "expires": "2026-12-01",
+   "left": 100,
+   "cap": 100,
+   "expires": "2026-12-31",
    "notes": [
-    "org Personal · free trial · no payment method",
+    "org Personal · no payment method",
     "Linked to ChatGPT subscription (Personal account)",
-    "Dec 1 12:30 ICT: grant of $70.00 now $0.00 remaining · Inactive (expired/used); no new credit"
+    "Monthly API credit included with ChatGPT Pro 100 · received 1 Dec 2026 · Available · expires 31 Dec 2026",
+    "Prior free-trial grant received 9 Nov 2026 ($70.00) is Inactive, ended 1 Dec 2026",
+    "Credit grants total: $70.00 used of $170.00"
    ],
-   "source": "platform.openai.com billing",
-   "checkedAt": "2026-12-01T12:30:00+07:00",
+   "source": "Tuấn's screenshot of Credit grants",
+   "checkedAt": "2026-12-01T12:38:00+07:00",
    "history": [
     {
      "at": "2026-11-24T15:20:00+07:00",
@@ -1605,6 +1608,10 @@ summary::-webkit-details-marker { display: none; }
     {
      "at": "2026-12-01T09:20:00+07:00",
      "left": 32.17
+    },
+    {
+     "at": "2026-12-01T12:30:00+07:00",
+     "left": 0
     }
    ]
   },
