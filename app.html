@@ -1049,7 +1049,7 @@ summary::-webkit-details-marker { display: none; }
  },
  "card": {
   "name": "Visa •••• 4771",
-  "note": "default · exp 12/2031"
+  "note": "Claude, ChatGPT & Grok · exp 12/2031. Google AI Pro uses Visa •••• 8941 via Google Play."
  },
  "creditClasses": {
   "api": {
@@ -1116,9 +1116,10 @@ summary::-webkit-details-marker { display: none; }
    },
    "autoRenew": true,
    "via": "Google Play",
+   "card": "Visa •••• 8941",
    "notes": [
     "Amount shown is 543,333₫ incl. VAT (489,000₫ + 54,333₫)",
-    "Last charge Dec 3, 2026: 543,333₫ paid via Google Play (receipt shows Visa-8941)",
+    "Last charge Dec 3, 2026: 543,333₫ paid via Google Play (Visa •••• 8941)",
     "Order SOP.3377-1710-2049-01907..11"
    ],
    "source": "Google Play receipt email Dec 3, 2026 11:45 (Asia/Bangkok)"
@@ -2875,6 +2876,16 @@ summary::-webkit-details-marker { display: none; }
   const kv = pairs => html`<dl class="kv">${pairs.map(([label, value]) =>
     html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>`;
   const openAttr = (ui, key) => ui.open.has(key) ? raw("open") : "";
+  const planCardName = (s, d) => text(s.card) ? s.card : d.card.name;
+  const planCardLine = (s, d) => text(s.card) ? s.card : (d.card.note ? d.card.name + " · " + d.card.note : d.card.name);
+  const nextChargeCardLabel = (next, d) => {
+    const names = [];
+    next.forEach(s => {
+      const name = planCardName(s, d);
+      if (!names.includes(name)) names.push(name);
+    });
+    return names.join(" · ");
+  };
 
   function ringSvg(fraction, size, stroke, toneClass = "") {
     const clamped = Math.max(0, Math.min(1, Number.isFinite(fraction) ? fraction : 0));
@@ -3007,7 +3018,7 @@ summary::-webkit-details-marker { display: none; }
       <div class="payment-meta">
         <span>${first.date}${urgent ? " · soon" : ""}</span>
         <span>${same && first.price.currency === "USD"
-          ? roundedVnd(sum(next, s => s.vnd)) : m.data.card.name}</span>
+          ? roundedVnd(sum(next, s => s.vnd)) : nextChargeCardLabel(next, m.data)}</span>
       </div>` : html`<div class="payment-main">
         <h2 class="payment-name" id="next-heading">No future auto-charge</h2>
       </div><p class="payment-meta"><span>Passed dates not advanced</span></p>`}
@@ -3382,7 +3393,7 @@ summary::-webkit-details-marker { display: none; }
           ["Status", s.status],
           ["Price", money(s.price.currency, s.price.amount) + " / month"],
           ["Conversion", "≈ " + vnd(s.vnd)],
-          ["Card", d.card.name + " · " + d.card.note],
+          ["Card", planCardLine(s, d)],
           ["Via", s.via || "No intermediary recorded"]
         ])}
         ${notesView(s.notes)}
