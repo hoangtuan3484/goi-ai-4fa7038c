@@ -1019,7 +1019,7 @@ summary::-webkit-details-marker { display: none; }
 <noscript><p class="shell">JavaScript is required to calculate this dashboard.</p></noscript>
 
 <script>var DATA = /* DATA:START */{
- "updatedAt": "2026-12-07T21:20:00+07:00",
+ "updatedAt": "2026-12-07T21:53:00+07:00",
  "timezone": {
   "offsetHours": 7,
   "label": "ICT"
@@ -2311,7 +2311,8 @@ summary::-webkit-details-marker { display: none; }
    "id": "grokbot",
    "name": "Grok Bot · weekly",
    "logo": "grokbot",
-   "usedPct": 10.4,
+   "usedPct": 10.9,
+   "extraCreditUsd": 46.62,
    "resetsAt": "2026-12-10T08:55:00+07:00",
    "topUps": [
     {
@@ -2329,11 +2330,11 @@ summary::-webkit-details-marker { display: none; }
    ],
    "notes": [
     "Weekly limit (Super plan) · shared with other apps on the plan · last reset Dec 3 08:55; next Dec 10 08:55",
-    "Extra credit is separate from the Super plan; remaining balance $46.62 per the Grok Bot usage report (also in Grok Bot › Settings › Usage & Billing)",
+    "Extra credit is separate from the Super plan and the weekly limit; the remaining balance is shown on this card (also in Grok Bot › Settings › Usage & Billing)",
     "Logo: Grok Bot monogram (no official SVG)"
    ],
    "source": "Grok Bot usage settings",
-   "checkedAt": "2026-12-07T21:20:00+07:00"
+   "checkedAt": "2026-12-07T21:53:00+07:00"
   }
  ],
  "deadlines": [],
@@ -2550,6 +2551,7 @@ summary::-webkit-details-marker { display: none; }
         fail(stamp(u.resetsAt), p + ".resetsAt");
         fail(stamp(u.checkedAt), p + ".checkedAt");
         fail(strings(u.notes), p + ".notes");
+        fail(!own(u, "extraCreditUsd") || amount(u.extraCreditUsd), p + ".extraCreditUsd");
         if (!Array.isArray(u.topUps)) { errors.push(p + ".topUps"); return; }
         const refs = new Set();
         u.topUps.forEach((t, i) => {
@@ -3193,6 +3195,10 @@ summary::-webkit-details-marker { display: none; }
             "Reset in " + relative(u.resetMs - m.now)}
         </b>
       </div>
+      ${own(u, "extraCreditUsd") ? html`<div class="usage-meta">
+        <b class="money">Extra credit left ${money("USD", u.extraCreditUsd)}</b>
+        <span>${roundedVnd(u.extraCreditUsd * d.fx.usdVnd)}</span>
+      </div>` : ""}
       ${fold("usage-details-" + u.id,
         "Details · " + money("USD", u.topUpTotal) + " in " + u.topUps.length + " top-ups",
         html`
@@ -3202,9 +3208,12 @@ summary::-webkit-details-marker { display: none; }
             ["Reset", stampLabel(u.resetMs, d)],
             ["Used", number(u.usedPct, 1) + "%"],
             ["Remaining", number(u.remainingPct, 1) + "% at last check"],
-            ["Top-ups", money("USD", u.topUpTotal) + " purchased · ≈ " + vnd(u.topUpTotal * d.fx.usdVnd)]
+            ["Top-ups", money("USD", u.topUpTotal) + " purchased · ≈ " + vnd(u.topUpTotal * d.fx.usdVnd)],
+            ...(own(u, "extraCreditUsd") ? [["Extra credit", money("USD", u.extraCreditUsd) + " left · ≈ " + vnd(u.extraCreditUsd * d.fx.usdVnd)]] : [])
           ])}
-          <p class="section-note">Top-ups are purchases, not a remaining extra-credit balance.
+          <p class="section-note">${own(u, "extraCreditUsd")
+            ? "Top-ups listed below are purchase totals, not the remaining extra-credit balance shown on this card."
+            : "Top-ups are purchases, not a remaining extra-credit balance."}
             ${u.resetPassed ? "The reset time has passed; usage is not assumed to be zero." : ""}</p>
           ${u.ahead ? html`<p class="warn">This reading is ahead of the device clock.</p>` : ""}
           ${u.topUps.map(t => html`<div class="source">
@@ -3535,7 +3544,8 @@ summary::-webkit-details-marker { display: none; }
       <p><b>Usage.</b> The headline and bar both show used percentage.
         “Near limit” means at least ${NEAR_LIMIT_PCT}% used.
         After the reset time, the old percentage remains until a new reading confirms usage.
-        Top-ups are purchase totals; their remaining balance is not supplied.</p>
+        Top-ups are purchase totals, distinct from any remaining extra-credit balance.
+        When recorded, extraCreditUsd is shown on the usage card.</p>
       <p><b>Payments.</b> The monthly total sums every listed monthly price.
         Only future dates with autoRenew enabled qualify as scheduled charges.
         Charges sharing the next date are grouped. Passed dates are never advanced automatically.
@@ -3995,6 +4005,30 @@ summary::-webkit-details-marker { display: none; }
       const m = buildModel(d, baseTime);
       return validateData(d).length === 0 && m.monthlyVnd === 0 && m.usableVnd === 0 &&
         markup(pageView(m, ui)).includes("No credit balances recorded");
+    });
+    test("missing extraCreditUsd is allowed", () => {
+      const d = clone(data);
+      if (d.usageLimits[0]) delete d.usageLimits[0].extraCreditUsd;
+      return !d.usageLimits.length || validateData(d).length === 0;
+    });
+    test("zero extraCreditUsd is allowed", () => {
+      const d = clone(data);
+      if (!d.usageLimits[0]) return true;
+      d.usageLimits[0].extraCreditUsd = 0;
+      return validateData(d).length === 0;
+    });
+    test("negative extraCreditUsd rejected", () => mutateInvalid(d => {
+      if (d.usageLimits[0]) d.usageLimits[0].extraCreditUsd = -0.01;
+    }));
+    test("extra credit is visible on the usage card", () => {
+      const u = data.usageLimits[0];
+      if (!u || !own(u, "extraCreditUsd")) return true;
+      const el = rendered().querySelector("#usage-" + u.id);
+      if (!el) return false;
+      const face = el.cloneNode(true);
+      const details = face.querySelector("details");
+      if (details) details.remove();
+      return face.textContent.includes("Extra credit left " + money("USD", u.extraCreditUsd));
     });
 
     return results;
