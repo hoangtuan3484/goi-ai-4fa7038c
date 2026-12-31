@@ -1009,6 +1009,62 @@ summary::-webkit-details-marker { display: none; }
   .shell { max-width: none; }
   .credit, .usage, .payment, .plan-card, .kpi-tile { break-inside: avoid; }
 }
+
+/* Compact layout (Dec 31, 2026) */
+.c-topbar { gap: 4px; padding-bottom: 8px; margin-bottom: 10px; }
+.c-topbar .header { min-height: 36px; }
+.c-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.c-stat {
+  display: flex; flex-direction: column; gap: 1px; min-width: 0;
+  padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-md);
+  background: var(--surface); color: var(--text); text-decoration: none;
+}
+.c-stat-next { grid-column: 1 / -1; background: var(--hero); border-color: var(--hero-border); color: var(--hero-text); }
+.c-stat-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.c-stat-next .c-stat-label { color: var(--hero-label); }
+.c-stat-value { font-size: 19px; line-height: 1.2; letter-spacing: -.03em; }
+.c-stat-value small { font-size: 12px; font-weight: 500; color: var(--muted); }
+.c-stat-sub { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.c-stat-next .c-stat-sub { color: var(--hero-muted); }
+.c-attention { list-style: none; margin: 8px 0 0; padding: 6px 10px; border-radius: var(--radius-sm); background: var(--warn-bg); color: var(--warn); font-size: 12px; }
+.c-attention li + li { margin-top: 2px; }
+.c-attention a { color: inherit; text-decoration: none; }
+.c-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.c-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.c-section .section-heading { margin-bottom: 6px; }
+.c-section h2 { font-size: 15px; }
+.c-list {
+  list-style: none; margin: 0; padding: 0;
+  border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); overflow: hidden;
+}
+ul.c-notes, .c-attention { padding-left: 0; }
+.c-row { display: flex; gap: 9px; align-items: flex-start; padding: 7px 10px; position: relative; border-left: 3px solid transparent; }
+.c-list > .c-row + .c-row, .c-list > .c-usage + .c-usage { border-top: 1px solid var(--line); }
+.c-list > .c-usage { border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface); }
+.c-row.brand-anthropic { border-left-color: var(--brand-anthropic-accent); }
+.c-row.brand-openai { border-left-color: var(--brand-openai-accent); }
+.c-row.brand-google { border-left-color: var(--brand-google-accent); }
+.c-row.brand-xai { border-left-color: var(--brand-xai-accent); }
+.c-row .mark { width: 24px; height: 24px; border-radius: 6px; margin-top: 1px; }
+.c-row .mark svg { width: 14px; height: 14px; }
+.c-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.c-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.c-name { font-size: 13.5px; font-weight: 700; min-width: 0; }
+.c-amt { font-size: 14.5px; white-space: nowrap; }
+.c-amt small { font-size: 11px; font-weight: 500; color: var(--muted); margin-left: 1px; }
+.c-sub { font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
+.c-right { margin-left: auto; text-align: right; }
+.c-track { height: 4px; margin: 3px 0 2px; }
+.c-flag { font-size: 11.5px; }
+.c-notes { list-style: none; margin: 1px 0 0; padding: 0; font-size: 11.5px; color: var(--muted); }
+.c-notes li + li { margin-top: 0; }
+.c-section .group-heading { margin: 8px 0 4px; font-size: 11px; }
+.c-foot { margin-top: 12px; font-size: 11.5px; display: flex; justify-content: space-between; gap: 8px; }
+@media (min-width: 760px) {
+  .c-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .c-stat-next { grid-column: auto; }
+  .c-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 18px; }
+}
 </style>
 </head>
 <body>
@@ -1050,7 +1106,7 @@ summary::-webkit-details-marker { display: none; }
   },
   "card": {
     "name": "Visa •••• 4771",
-    "note": "Visa •••• 4771 · exp 12/2031. ChatGPT Pro (renewed Dec 30 on Visa •••• 8941), Claude Max (renewed Dec 23 on Visa •••• 8941), Google AI Pro (via Google Play), Grok Super and Claude extra usage use Visa •••• 8941; claude.ai default card is 8941."
+    "note": "Plans are charged to Visa •••• 8941."
   },
   "creditClasses": {
     "api": {
@@ -1076,139 +1132,8 @@ summary::-webkit-details-marker { display: none; }
       "autoRenew": true,
       "via": "",
       "notes": [
-        "Org API linked to Max since Oct 8, 2026",
-        "Amount shown is $111.11 incl. 10% VAT ($100 + $11.11)",
-        "Last charge Dec 23: $111.11 paid ($100 + 10% VAT $11.11) · Visa •••• 8941",
-        "Period Dec 23, 2026–Jan 23, 2027",
-        "Receipt #2982-2091-1846 · Invoice-GXHPRTRZ-0008.pdf",
-        "Dec 7: bought Prepaid extra usage $100 ($90 + 10% VAT $10) · Visa •••• 8941 · Receipt #2074-2122-9068 (Invoice GXHPRTRZ-0003)",
-        "Dec 7: claude.ai default card is now Visa •••• 8941 (Visa •••• 4771 still on file)",
-        "Dec 14 18:47 ICT: bought Prepaid extra usage $100 ($90 + 10% VAT $10) · Visa •••• 8941 · Receipt #2602-6363-0934 (Invoice GXHPRTRZ-0004)",
-        "Dec 14 21:20 ICT: claude.ai extra usage credits $52.18 left · $147.82 of $200 monthly spend limit used · auto-reload off · weekly limit shows as reached",
-        "Dec 14: Auto recharge extra usage $58.83 ($52.95 + 10% VAT $5.88) · Visa •••• 8941 · Receipt #2314-1604-8041 (Invoice GXHPRTRZ-0005) · receipt email Dec 15 09:06 ICT",
-        "Dec 14: Auto recharge extra usage $50.33 ($45.30 + 10% VAT $5.03) · Visa •••• 8941 · Receipt #2399-1550-1938 (Invoice GXHPRTRZ-0006) · receipt email Dec 15 10:34 ICT",
-        "Dec 14: Auto recharge extra usage $50.38 ($45.34 + 10% VAT $5.04) · Visa •••• 8941 · Receipt #2122-2149-7643 (Invoice GXHPRTRZ-0007) · receipt email Dec 15 12:58 ICT",
-        "Dec 16 09:18 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 7% used (resets Dec 22 21:00)",
-        "Dec 16 15:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 20% used (resets Dec 22 21:00)",
-        "Dec 16 18:18 ICT: claude.ai extra usage not re-checked this refresh (browser unavailable); last reading Dec 16 15:15 ICT: $6.09 left",
-        "Dec 16 21:18 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 31% used (resets Tue 21:00)",
-        "Dec 17 00:14 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 32% used (resets Tue 21:00)",
-        "Dec 17 03:18 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 32% used (resets Tue 21:00)",
-        "Dec 17 06:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 32% used (resets Tue 21:00)",
-        "Dec 17 09:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 32% used (resets Tue 21:00)",
-        "Dec 17 12:17 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 32% used (resets Tue 21:00)",
-        "Dec 17 15:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 32% used (resets Tue 21:00)",
-        "Dec 17 18:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 34% used (resets Tue 21:00)",
-        "Dec 17 21:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 36% used (resets Tue 21:00)",
-        "Dec 18 00:18 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 37% used (resets Tue 21:00)",
-        "Dec 18 03:19 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 37% used (resets Tue 21:00)",
-        "Dec 18 06:13 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 37% used (resets Tue 21:00)",
-        "Dec 18 09:25 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 37% used (resets Tue 21:00)",
-        "Dec 18 12:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 44% used (resets Tue 21:00)",
-        "Dec 18 15:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 49% used (resets Tue 21:00)",
-        "Dec 18 18:17 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 51% used (resets Tue 21:00)",
-        "Dec 18 21:16 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 51% used (resets Tue 21:00)",
-        "Dec 19 00:16 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 51% used (resets Tue 21:00)",
-        "Dec 19 03:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 51% used (resets Tue 21:00)",
-        "Dec 19 06:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 51% used (resets Tue 21:00)",
-        "Dec 19 09:14 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 51% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 19 12:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 19 15:17 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 19 18:19 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 19 21:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 20 00:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 20 03:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 20 06:25 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 20 09:22 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 20 12:19 ICT: claude.ai extra usage credits $6.09 left · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 20 15:19 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 20 18:14 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 20 21:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 21 00:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 21 03:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 21 06:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 21 09:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 52% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 21 12:15 ICT: claude.ai extra usage credits $6.09 left · monthly spend limit not shown this refresh (last recorded $337.49 of $300 used) · auto-reload on · weekly limit 59% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 21 15:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 65% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card not shown this refresh (last recorded Visa •••• 8941)",
-        "Dec 21 18:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 66% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 21 21:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 70% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 22 00:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 72% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 22 03:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 72% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 22 06:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 73% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 22 09:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 74% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 22 12:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 74% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 22 15:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 75% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 22 18:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 76% used (resets Tue 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 22 21:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 0% used (reset; next resets Dec 29 21:00) · Max auto-renews Dec 23, 2026; claude.ai default card Visa •••• 8941",
-        "Dec 23 00:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 2% used (resets Dec 29 21:00) · Max auto-renews Dec 23, 2026; no renewal charge yet in claude.ai invoices; claude.ai default card Visa •••• 8941",
-        "Dec 23 03:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 2% used (resets Dec 29 21:00) · Max auto-renews Dec 23, 2026; no renewal charge yet in claude.ai invoices; claude.ai default card Visa •••• 8941",
-        "Dec 23 06:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 2% used (resets Dec 29 21:00) · Max auto-renews Dec 23, 2026; no renewal charge yet in claude.ai invoices; claude.ai default card Visa •••• 8941",
-        "Dec 23 09:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 2% used (resets Dec 29 21:00) · Max still shows auto-renew Dec 23, 2026; no renewal charge yet in claude.ai invoices; claude.ai default card Visa •••• 8941",
-        "Dec 23 12:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 4% used (resets Dec 29 21:00) · Max still shows auto-renew Dec 23, 2026; no renewal charge yet in claude.ai invoices or Gmail; claude.ai default card Visa •••• 8941",
-        "Dec 23 15:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 5% used (resets Dec 29 21:00) · Max still shows auto-renew Dec 23, 2026; no renewal charge yet in claude.ai invoices or Gmail; claude.ai default card Visa •••• 8941",
-        "Dec 23 18:14 ICT: Claude Max renewed Dec 23, 2026 · $111.11 paid ($100 + 10% VAT $11.11) · Visa •••• 8941 (receipt PDF) · Receipt #2982-2091-1846 (Invoice GXHPRTRZ-0008) · period Dec 23, 2026–Jan 23, 2027 · next renewal Jan 23, 2027 · claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 7% used (resets Dec 29 21:00) · claude.ai default card Visa •••• 8941",
-        "Dec 23 21:28 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 10% used (resets Dec 29 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941",
-        "Dec 24 00:17 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 12% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941",
-        "Dec 24 03:16 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 12% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 24 06:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 12% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 24 09:13 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 14% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 24 12:17 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 16% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 24 15:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 17% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · no new invoices since Dec 23",
-        "Dec 24 18:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 20% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · no new invoices since Dec 23",
-        "Dec 24 21:21 ICT: claude.ai extra usage not re-checked this refresh; last reading Dec 24 18:20 ICT: $6.09 left · Max auto-renews Jan 23, 2027 · no new invoices since Dec 23",
-        "Dec 25 00:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 21% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · no new invoices since Dec 23",
-        "Dec 25 03:18 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 21% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · no new invoices since Dec 23",
-        "Dec 25 06:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 21% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · no new invoices since Dec 23",
-        "Dec 25 09:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 22% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 25 12:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 25 15:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 24% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · no new invoices since Dec 23",
-        "Dec 25 18:21 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 25% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 25 21:26 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 25% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 26 00:18 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 25% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 26 03:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 25% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 26 06:22 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 25% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 26 09:21 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 28% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 26 12:17 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 31% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 26 15:19 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 33% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 26 18:19 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 35% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · default card not shown on the usage page this check · no new invoices since Dec 23",
-        "Dec 26 21:22 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 35% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · default card not shown on the usage page this check · no new invoices since Dec 23",
-        "Dec 27 00:21 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 37% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 27 03:18 ICT: claude.ai extra usage not re-checked this refresh; last reading Dec 27 00:21 ICT: $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 37% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · no new invoices since Dec 23",
-        "Dec 27 06:18 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 38% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 27 09:19 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 38% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · default card not shown on the usage page this check · no new invoices since Dec 23",
-        "Dec 27 12:19 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 38% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 27 15:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 38% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 27 18:14 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 39% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 27 21:15 ICT: claude.ai extra usage not re-checked this refresh; last reading Dec 27 18:14 ICT: extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 39% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 28 00:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 40% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 28 03:21 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 40% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · default card not shown on the usage page this check · no new invoices since Dec 23",
-        "Dec 28 06:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 40% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 28 09:23 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 41% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 28 12:16 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 42% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 28 15:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 44% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 28 18:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 46% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 28 21:31 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 49% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · default card not shown on the usage page this check · no new invoices since Dec 23",
-        "Dec 29 00:16 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 51% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · default card not shown on the usage page this check · no new invoices since Dec 23",
-        "Dec 29 03:21 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 53% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · default card not shown on the usage page this check · no new invoices since Dec 23",
-        "Dec 29 06:13 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 54% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 29 09:16 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 55% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 29 12:16 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 56% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 29 15:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 57% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 29 18:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 57% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 29 21:23 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 0% used (resets Jan 5, 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 30 00:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 2% used (resets Jan 5, 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 30 03:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 3% used (resets Jan 5, 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 30 06:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 4% used (resets Jan 5, 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 30 09:21 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 4% used (resets Jan 5, 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 30 12:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 6% used (resets Jan 5, 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 30 15:22 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 7% used (resets Jan 5, 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 30 18:15 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 8% used (resets Jan 5, 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 30 21:27 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 9% used (resets Jan 5, 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 31 00:22 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 10% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 31 03:17 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 10% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 31 06:16 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 10% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 31 09:20 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 17% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23",
-        "Dec 31 12:25 ICT: claude.ai extra usage credits $6.09 left · $337.49 of $300 monthly spend limit used · auto-reload on · weekly limit 19% used (resets Tue 21:00) · Max auto-renews Jan 23, 2027 · claude.ai default card Visa •••• 8941 · no new invoices since Dec 23"
+        "Last charge Dec 23: $111.11 incl. VAT · receipt #2982-2091-1846 · invoice GXHPRTRZ-0008",
+        "Extra usage: $6.09 left · auto-reload on (Dec 31 12:25 ICT)"
       ],
       "source": "Anthropic receipt email Dec 23, 2026 17:00 (Asia/Bangkok); receipt PDF #2982-2091-1846",
       "card": "Visa •••• 8941"
@@ -1226,13 +1151,7 @@ summary::-webkit-details-marker { display: none; }
       "autoRenew": true,
       "via": "App Store",
       "notes": [
-        "Amount shown is 2,849,000₫ charged via App Store (no VAT line; Apple notes VAT registration in Vietnam pending)",
-        "Last charge Dec 30, 2026: 2,849,000₫ paid (Visa •••• 8941)",
-        "Previous charge Nov 30, 2026: 2,849,000₫ paid (Visa •••• 4771)",
-        "Next renewal Jan 31, 2027",
-        "Includes $100/month API credit (renews with the plan)",
-        "Apple order MSSXHKLYM3 · Document 656241370279",
-        "Receipt email Dec 31, 2026 07:30 ICT; no PDF attachment, card and amount read from the receipt email"
+        "Last charge Dec 30 · Apple order MSSXHKLYM3 (Nov 30 was on Visa •••• 4771)"
       ],
       "source": "Apple receipt email Dec 31, 2026 07:30 (Asia/Bangkok); receipt dated 30 Dec 2026",
       "card": "Visa •••• 8941"
@@ -1251,9 +1170,7 @@ summary::-webkit-details-marker { display: none; }
       "via": "Google Play",
       "card": "Visa •••• 8941",
       "notes": [
-        "Amount shown is 543,333₫ incl. VAT (489,000₫ + 54,333₫)",
-        "Last charge Dec 3, 2026: 543,333₫ paid via Google Play (Visa •••• 8941)",
-        "Order SOP.3377-1710-2049-01907..11"
+        "Last charge Dec 3: 543,333₫ incl. VAT"
       ],
       "source": "Google Play receipt email Dec 3, 2026 11:45 (Asia/Bangkok)"
     },
@@ -1271,392 +1188,12 @@ summary::-webkit-details-marker { display: none; }
       "via": "",
       "card": "Visa •••• 8941",
       "notes": [
-        "Amount shown is the next charge",
-        "Last charge Dec 7: 2,749,000₫ paid (Visa •••• 8941, per invoice PDF cinv-7035e4bfbfe61992)",
-        "Period Dec 7, 2026–Jan 7, 2027",
-        "Invoice reference BA3FA758A6"
+        "Last charge Dec 7: 2,749,000₫ · invoice BA3FA758A6"
       ],
       "source": "X Subscription email Dec 7, 2026 07:49 (Asia/Bangkok)"
     }
   ],
   "credits": [
-    {
-      "id": "anthropic-nov",
-      "name": "Anthropic API · Nov 23",
-      "logo": "anthropic",
-      "class": "api",
-      "label": "API credit (Max)",
-      "currency": "USD",
-      "left": 0,
-      "cap": 100,
-      "expires": "2026-12-26",
-      "notes": [
-        "Promotional credit \"API credit (Max)\" · granted Nov 23, 2026",
-        "Expires 26 Dec 2026 07:00 ICT",
-        "Next monthly refill arrived Dec 23, 2026 as a separate API credit (Max) row",
-        "Purchased credit $0.00 · no payment method on file",
-        "Dec 14 21:20 ICT: API credit (Max) $87.21 of $100 · expires Dec 26 (only promo row; header $87.22; purchased $0.00)",
-        "Dec 15 00:20 ICT: API credit (Max) $87.21 of $100 · expires Dec 26 (only promo row; header $87.22; purchased $0.00)",
-        "Dec 15 03:20 ICT: API credit (Max) $87.21 of $100 · expires Dec 26 (only promo row; header $87.22; purchased $0.00)",
-        "Dec 15 06:30 ICT: API credit (Max) $87.21 of $100 · expires Dec 26 (only promo row; header $87.22; purchased $0.00)",
-        "Dec 15 09:25 ICT: API credit (Max) $87.21 of $100 · expires Dec 26 (only promo row; header $87.22; purchased $0.00)",
-        "Dec 15 12:15 ICT: API credit (Max) $87.21 of $100.00 · expires Dec 26 07:00 ICT",
-        "Dec 15 15:13 ICT: API credit (Max) $87.21 of $100.00 · expires Dec 26 07:00 ICT (header $87.22; purchased $0.00)",
-        "Dec 15 18:20 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (header $86.65; purchased $0.00)",
-        "Dec 15 21:20 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (header $86.65; purchased $0.00)",
-        "Dec 16 00:16 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (header $86.65; purchased $0.00)",
-        "Dec 16 09:20 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (header $86.65; purchased $0.00)",
-        "Dec 16 12:20 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (header $86.65; purchased $0.00)",
-        "Dec 16 15:17 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.64 promotional; purchased $0.00)",
-        "Dec 16 18:18 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.64 promotional; purchased $0.00)",
-        "Dec 16 21:18 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.64 promotional; purchased $0.00)",
-        "Dec 17 00:12 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 17 03:16 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 17 06:14 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 17 09:20 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 17 12:16 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 17 15:15 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 17 18:20 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 17 21:15 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 18 00:17 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 18 03:18 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 18 06:11 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 18 09:25 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 18 12:20 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 18 15:27 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (re-signed in via Google; sidebar $86.65; purchased $0.00)",
-        "Dec 18 18:17 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 18 21:16 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 19 00:15 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 19 03:15 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 19 06:14 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 19 09:13 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 19 12:18 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 19 15:17 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 19 18:18 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 19 21:20 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 20 00:15 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 20 03:20 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; header $86.65; purchased $0.00)",
-        "Dec 20 06:25 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 20 09:22 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 20 12:19 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 20 15:19 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 20 18:14 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 20 21:15 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 21 00:15 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 21 03:15 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 21 06:15 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 21 09:15 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 21 12:15 ICT: API credit (Max) $86.64 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $86.65; purchased $0.00)",
-        "Dec 21 15:15 ICT: API credit (Max) $71.31 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $71.32; purchased $0.00)",
-        "Dec 21 18:20 ICT: API credit (Max) $54.00 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $54.01; purchased $0.00)",
-        "Dec 21 21:20 ICT: API credit (Max) $54.00 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $54.01; purchased $0.00)",
-        "Dec 22 00:15 ICT: API credit (Max) $54.00 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $54.01; purchased $0.00)",
-        "Dec 22 03:15 ICT: API credit (Max) $54.00 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $54.01; purchased $0.00)",
-        "Dec 22 06:15 ICT: API credit (Max) $54.00 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $54.01; purchased $0.00)",
-        "Dec 22 09:15 ICT: API credit (Max) $54.00 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $54.01; purchased $0.00)",
-        "Dec 22 12:15 ICT: API credit (Max) $54.00 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $54.01; purchased $0.00)",
-        "Dec 22 15:15 ICT: API credit (Max) $27.40 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $27.41; purchased $0.00)",
-        "Dec 22 18:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $14.21; purchased $0.00)",
-        "Dec 22 21:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (only promo row; sidebar $14.21; purchased $0.00)",
-        "Dec 23 00:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (only promo row, granted Nov 23; sidebar $14.21; no new monthly grant yet)",
-        "Dec 23 03:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (only promo row, granted Nov 23; sidebar $14.21; no new monthly grant yet)",
-        "Dec 23 06:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (only promo row, granted Nov 23; sidebar $14.21; no new monthly grant yet)",
-        "Dec 23 09:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (only promo row, granted Nov 23; sidebar $14.21; no new monthly grant yet)",
-        "Dec 23 12:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (only promo row, granted Nov 23; sidebar $14.21; no new monthly grant yet, claude.ai shows next credit Dec 24)",
-        "Dec 23 15:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (only promo row, granted Nov 23; sidebar $14.21; no new monthly grant yet, claude.ai shows next credit Dec 24)",
-        "Dec 23 18:14 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; new Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 23 21:28 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 24 00:17 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 24 03:16 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 24 06:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 24 09:13 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 24 12:17 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 24 15:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 24 18:20 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 24 21:21 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 25 00:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 25 03:18 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 25 06:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 25 09:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 25 12:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 25 15:15 ICT: API credit (Max) $14.20 of $100.00 · expires Dec 26 07:00 ICT (granted Nov 23; Dec 23 grant $100.00 is a separate row; sidebar $114.21; purchased $0.00)",
-        "Dec 25 18:21 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 25 21:26 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 26 00:18 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 26 03:15 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 26 06:22 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 26 09:21 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance set to $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 26 12:17 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 26 15:19 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 26 18:19 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 26 21:22 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 27 00:21 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 27 03:18 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 27 06:18 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 27 09:19 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 27 12:19 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 27 15:20 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 27 18:14 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 27 21:15 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 28 00:15 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 28 03:21 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 28 06:20 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 28 09:23 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 28 12:16 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 28 15:20 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 28 18:20 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 28 21:31 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 29 00:16 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 29 03:21 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 29 06:13 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 29 09:16 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 29 12:16 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 29 15:20 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 29 18:15 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 29 21:23 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 30 00:20 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 30 03:20 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 30 06:15 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 30 09:21 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 30 12:20 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 30 15:22 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 30 18:15 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 30 21:27 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 31 00:24 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 31 03:20 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 31 06:16 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 31 09:20 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20",
-        "Dec 31 12:25 ICT: Nov 23 API credit (Max) expired at 07:00 ICT on Dec 26; recorded balance remains $0. platform.claude.com billing not re-checked (Claude Console asked to sign in); last successful reading Dec 25 15:15 ICT was $14.20"
-      ],
-      "source": "platform.claude.com/settings/billing",
-      "checkedAt": "2026-12-25T15:15:00+07:00",
-      "history": [
-        {
-          "at": "2026-12-18T15:27:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-18T18:17:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-18T21:16:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-19T00:18:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-19T03:15:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-19T06:16:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-19T09:15:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-19T12:20:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-19T15:20:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-19T18:20:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-19T21:20:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-20T00:15:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-20T03:20:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-20T06:25:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-20T09:22:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-20T12:19:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-20T15:19:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-20T18:14:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-20T21:15:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-21T00:15:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-21T03:15:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-21T06:15:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-21T09:15:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-21T12:15:00+07:00",
-          "left": 86.64
-        },
-        {
-          "at": "2026-12-21T15:15:00+07:00",
-          "left": 71.31
-        },
-        {
-          "at": "2026-12-21T18:20:00+07:00",
-          "left": 54
-        },
-        {
-          "at": "2026-12-21T21:20:00+07:00",
-          "left": 54
-        },
-        {
-          "at": "2026-12-22T00:15:00+07:00",
-          "left": 54
-        },
-        {
-          "at": "2026-12-22T03:15:00+07:00",
-          "left": 54
-        },
-        {
-          "at": "2026-12-22T06:15:00+07:00",
-          "left": 54
-        },
-        {
-          "at": "2026-12-22T09:15:00+07:00",
-          "left": 54
-        },
-        {
-          "at": "2026-12-22T12:15:00+07:00",
-          "left": 54
-        },
-        {
-          "at": "2026-12-22T15:15:00+07:00",
-          "left": 27.4
-        },
-        {
-          "at": "2026-12-22T18:15:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-22T21:15:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-23T00:15:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-23T03:15:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-23T06:15:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-23T09:15:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-23T12:15:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-23T15:15:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-23T18:14:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-23T21:28:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-24T00:17:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-24T03:16:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-24T06:15:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-24T09:13:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-24T12:17:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-24T15:15:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-24T18:20:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-24T21:21:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-25T00:15:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-25T03:18:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-25T06:15:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-25T09:15:00+07:00",
-          "left": 14.2
-        },
-        {
-          "at": "2026-12-25T12:15:00+07:00",
-          "left": 14.2
-        }
-      ]
-    },
     {
       "id": "anthropic-dec",
       "name": "Anthropic API · Dec 23",
@@ -1667,73 +1204,7 @@ summary::-webkit-details-marker { display: none; }
       "left": 100,
       "cap": 100,
       "expires": "2027-01-23",
-      "notes": [
-        "Promotional credit \"API credit (Max)\" · granted Dec 23, 2026",
-        "Expires 23 Jan 2027 15:57 ICT",
-        "Dec 23 18:14 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00; claude.ai shows next credit Jan 24, 2027)",
-        "Dec 23 21:28 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 24 00:17 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 24 03:16 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 24 06:15 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 24 09:13 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 24 12:17 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 24 15:15 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 24 18:20 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 24 21:21 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 25 00:15 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 25 03:18 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 25 06:15 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 25 09:15 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 25 12:15 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 25 15:15 ICT: API credit (Max) $100.00 of $100.00 · granted Dec 23 · expires Jan 23, 2027 15:57 ICT (sidebar total $114.21; purchased $0.00)",
-        "Dec 25 18:21 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 25 21:26 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 26 00:18 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 26 03:15 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 26 06:22 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 26 09:21 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 26 12:17 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 26 15:19 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 26 18:19 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 26 21:22 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 27 00:21 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 27 03:18 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 27 06:18 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 27 09:19 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 27 12:19 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 27 15:20 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 27 18:14 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 27 21:15 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 28 00:15 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 28 03:21 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 28 06:20 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 28 09:23 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 28 12:16 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 28 15:20 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 28 18:20 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 28 21:31 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 29 00:16 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 29 03:21 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 29 06:13 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 29 09:16 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 29 12:16 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 29 15:20 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 29 18:15 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 29 21:23 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 30 00:20 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 30 03:20 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 30 06:15 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 30 09:21 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 30 12:20 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 30 15:22 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 30 18:15 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 30 21:27 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 31 00:24 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 31 03:20 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 31 06:16 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 31 09:20 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading",
-        "Dec 31 12:25 ICT: platform.claude.com billing not re-checked this refresh (Claude Console asked to sign in); keeping Dec 25 15:15 ICT reading"
-      ],
+      "notes": [],
       "source": "platform.claude.com/settings/billing",
       "checkedAt": "2026-12-25T15:15:00+07:00",
       "history": [
@@ -1796,375 +1267,6 @@ summary::-webkit-details-marker { display: none; }
         {
           "at": "2026-12-25T12:15:00+07:00",
           "left": 100
-        }
-      ]
-    },
-    {
-      "id": "openai",
-      "name": "OpenAI API",
-      "logo": "openai",
-      "class": "api",
-      "label": "API credit (Pro)",
-      "currency": "USD",
-      "left": 0,
-      "cap": 100,
-      "expires": "2026-12-31",
-      "notes": [
-        "org Personal · no payment method",
-        "Linked to ChatGPT subscription (Personal account)",
-        "Monthly API credit included with ChatGPT Pro 100 · received 1 Dec 2026 · Available · expires 31 Dec 2026",
-        "Prior free-trial grant received 9 Nov 2026 ($70.00) is Inactive, ended 1 Dec 2026",
-        "Dec 14 21:20 ICT: grant Dec 1 $97.47/$100 Available; $70 trial Inactive $0 (page-top total showed $72.53/$170, inconsistent with rows)",
-        "Dec 15 00:20 ICT: Credit grants: Dec 1 grant $97.47 of $100 available · expires Dec 31 (Nov 9 grant inactive $0; page total shows $72.53 / $170)",
-        "Dec 15 03:20 ICT: Credit grants: Dec 1 grant $97.47 of $100 available · expires Dec 31 (Nov 9 grant inactive $0; page total shows $72.53 / $170)",
-        "Dec 15 06:30 ICT: Credit grants: Dec 1 grant $97.47 of $100 available · expires Dec 31 (Nov 9 grant inactive $0; page total shows $72.53 / $170)",
-        "Dec 15 09:25 ICT: Credit grants: Dec 1 grant $97.47 of $100 available · expires Dec 31 (Nov 9 grant inactive $0; page total shows $72.53 / $170)",
-        "Dec 15 12:15 ICT: Dec 1 grant $96.45 of $100 · Available · expires Dec 31, 2026",
-        "Dec 15 15:13 ICT: Dec 1 grant $96.45 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $73.55 / $170)",
-        "Dec 15 18:20 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 15 21:20 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 16 00:16 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 16 09:20 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 16 12:20 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 16 15:17 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 16 18:18 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 16 21:18 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 17 00:12 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 17 03:16 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 17 06:15 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 17 09:21 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 17 12:18 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 17 15:15 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 17 18:21 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 17 21:16 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 18 00:17 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 18 03:20 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 18 06:11 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 18 09:25 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 18 12:20 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 18 15:27 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 18 18:17 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 18 21:16 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 19 00:16 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 19 03:15 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 19 06:16 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 19 09:15 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 19 12:18 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 19 15:17 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 19 18:19 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 19 21:20 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 20 00:15 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 20 03:20 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 20 06:25 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 20 09:22 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 20 12:19 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 20 15:19 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 20 18:14 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 20 21:15 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 21 00:15 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 21 03:15 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 21 06:15 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 21 09:15 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 21 12:15 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 21 15:15 ICT: Dec 1 grant $95.18 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $74.82 / $170)",
-        "Dec 21 18:20 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $75.36 / $170)",
-        "Dec 21 21:20 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $75.36 / $170)",
-        "Dec 22 00:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $75.36 / $170)",
-        "Dec 22 03:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $75.36 / $170)",
-        "Dec 22 06:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $75.36 / $170)",
-        "Dec 22 09:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $75.36 / $170)",
-        "Dec 22 12:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $75.36 / $170)",
-        "Dec 22 15:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $75.36 / $170)",
-        "Dec 22 18:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $75.36 / $170)",
-        "Dec 22 21:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total shows $75.36 / $170)",
-        "Dec 23 00:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 23 03:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 23 06:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 23 09:15 ICT: OpenAI Credit grants not re-checked this refresh (browser session unavailable after the Anthropic read); keeping Dec 23 06:15 ICT reading",
-        "Dec 23 12:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 23 15:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 23 18:14 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 23 21:28 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 24 00:17 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 24 03:16 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 24 06:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 24 09:13 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 24 12:17 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 24 15:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 24 18:20 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 24 21:21 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 25 00:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 25 03:18 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 25 06:15 ICT: Dec 1 grant $94.64 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.36 / $170)",
-        "Dec 25 09:15 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 25 12:15 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 25 15:15 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 25 18:21 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 25 21:26 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 26 00:18 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 26 03:15 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 26 06:22 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 26 09:21 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 26 12:17 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 26 15:19 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 26 18:19 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 26 21:22 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 27 00:21 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 27 03:18 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 27 06:18 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 27 09:19 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 27 12:19 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; 2 grant rows)",
-        "Dec 27 15:20 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 27 18:14 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 27 21:15 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 28 00:15 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 28 03:21 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 28 06:20 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 28 09:23 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 28 12:16 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 28 15:20 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 28 18:20 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 28 21:31 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 29 00:16 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 29 03:21 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170)",
-        "Dec 29 06:13 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 29 09:16 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 29 12:16 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 29 15:20 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 29 18:15 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 29 21:23 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 30 00:20 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 30 03:20 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 30 06:15 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview not separately re-read)",
-        "Dec 30 09:21 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 30 12:20 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 30 15:22 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 30 18:15 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 30 21:27 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 31 00:22 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 31 03:16 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 31 06:16 ICT: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026 (Nov 9 $70 grant Inactive $0; page total $75.50 / $170; billing overview API credit balance $94.50)",
-        "Dec 31 09:22 ICT: OpenAI credit grants not re-read this refresh; keeping Dec 31 06:16 ICT reading: Dec 1 grant $94.50 of $100 · Available · expires Dec 31, 2026",
-        "Dec 31 12:25 ICT: Dec 1 grant $0.00 of $100 · Inactive · expires shown as - (was Available $94.50 at Dec 31 06:16 ICT, expires Dec 31, 2026). Nov 9 $70 grant Inactive $0. No new grant received Dec 30 or Dec 31. Billing overview API credit balance $0.00. Spend Dec 1–Dec 31 total $5.50. Top of credit grants page shows $170.00 / $170.00, which matches the sum of original grant amounts, not remaining."
-      ],
-      "source": "Tuấn's screenshot of Credit grants",
-      "checkedAt": "2026-12-31T12:25:00+07:00",
-      "history": [
-        {
-          "at": "2026-12-24T15:15:00+07:00",
-          "left": 94.64
-        },
-        {
-          "at": "2026-12-24T18:20:00+07:00",
-          "left": 94.64
-        },
-        {
-          "at": "2026-12-24T21:21:00+07:00",
-          "left": 94.64
-        },
-        {
-          "at": "2026-12-25T00:15:00+07:00",
-          "left": 94.64
-        },
-        {
-          "at": "2026-12-25T03:18:00+07:00",
-          "left": 94.64
-        },
-        {
-          "at": "2026-12-25T06:15:00+07:00",
-          "left": 94.64
-        },
-        {
-          "at": "2026-12-25T09:15:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-25T12:15:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-25T15:15:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-25T18:21:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-25T21:26:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-26T00:18:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-26T03:15:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-26T06:22:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-26T09:21:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-26T12:17:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-26T15:19:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-26T18:19:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-26T21:22:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-27T00:21:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-27T03:18:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-27T06:18:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-27T09:19:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-27T12:19:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-27T15:20:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-27T18:14:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-27T21:15:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-28T00:15:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-28T03:21:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-28T06:20:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-28T09:23:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-28T12:16:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-28T15:20:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-28T18:20:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-28T21:31:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-29T00:16:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-29T03:21:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-29T06:13:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-29T09:16:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-29T12:16:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-29T15:20:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-29T18:15:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-29T21:23:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-30T00:20:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-30T03:20:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-30T06:15:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-30T09:21:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-30T12:20:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-30T15:22:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-30T18:15:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-30T21:27:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-31T00:24:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-31T03:20:00+07:00",
-          "left": 94.5
-        },
-        {
-          "at": "2026-12-31T06:20:00+07:00",
-          "left": 94.5
         }
       ]
     },
@@ -2178,143 +1280,7 @@ summary::-webkit-details-marker { display: none; }
       "left": 112271,
       "cap": null,
       "expires": "2027-12-01",
-      "notes": [
-        "Google · prepaid credit used directly for the Gemini API key",
-        "Topped up Nov 2, 2026 · auto-reload off · Tier: Paid 1",
-        "Nov (1–30): cost ₫465K, savings ₫434K, total ₫31.7K",
-        "Billing account: My Billing Account",
-        "Dec 14 21:20 ICT: Payments → Credit balance ₫112,271 (₫150,000 added Nov 2)",
-        "Dec 15 00:20 ICT: Credit balance ₫112,271 (prepay ₫150,000 added Nov 2; auto-reload off)",
-        "Dec 15 03:20 ICT: AI Studio Payments card / Credit balance did not load after 3 reloads (token request 401); kept last reading from 2026-12-15 00:20 ICT",
-        "Dec 15 06:30 ICT: Payments → Credit balance ₫112,271 (₫150,000 added Nov 2; auto-reload off)",
-        "Dec 15 09:25 ICT: Payments → Credit balance ₫112,271 (₫150,000 added Nov 2; auto-reload off)",
-        "Dec 15 12:15 ICT: billing pages failed to load (timeouts) · kept previous reading from 2026-12-15 09:25 ICT",
-        "Dec 15 15:13 ICT: AI Studio Payments → Credit balance card did not render after scroll and 3 reloads; kept last reading from 2026-12-15 09:25 ICT",
-        "Dec 15 18:20 ICT: AI Studio Payments → Credit balance card did not render (Welcome popup, 3 reloads); kept last reading from 2026-12-15 09:25 ICT",
-        "Dec 16 00:16 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 16 09:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 16 12:20 ICT: not re-checked this refresh (browser unavailable); keeping Dec 16 09:20 ICT reading",
-        "Dec 16 15:17 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 16 18:18 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 16 21:18 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 17 00:13 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 17 03:17 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 17 06:18 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 17 09:22 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 17 12:18 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 17 15:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 17 18:23 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 17 21:17 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 18 00:17 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 18 03:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 18 06:12 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 18 09:25 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 18 12:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off)",
-        "Dec 18 15:27 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 18 18:17 ICT: not re-checked (AI Studio 'Welcome to AI Studio' terms popup blocked the billing page); last reading kept.",
-        "Dec 18 21:16 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 19 00:16 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 19 03:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 19 06:16 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 19 09:16 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 19 12:19 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 19 15:18 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 19 18:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 19 21:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 20 00:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 20 03:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 20 06:25 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 20 09:22 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 20 12:19 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 20 15:19 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 20 18:14 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 20 21:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 21 00:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 21 03:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 21 06:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 21 09:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 21 12:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 21 15:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 21 18:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 21 21:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 22 00:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 22 03:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 22 06:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 22 09:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 22 12:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 22 15:15 ICT: not re-checked this refresh (browser session unavailable); keeping Dec 22 12:15 ICT reading ₫112,271",
-        "Dec 22 18:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 22 21:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 23 00:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 23 03:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 23 06:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 23 09:15 ICT: AI Studio Payments not re-checked this refresh (browser session unavailable after the Anthropic read); keeping Dec 23 06:15 ICT reading",
-        "Dec 23 12:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 23 15:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 23 18:14 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 23 21:28 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 24 00:17 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 24 03:16 ICT: not re-checked this refresh (browser unavailable); keeping Dec 24 00:17 ICT reading",
-        "Dec 24 06:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 24 09:13 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 24 12:17 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 24 15:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 24 18:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 24 21:21 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 25 00:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 25 03:18 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 25 06:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 25 09:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 25 12:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 25 15:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 25 18:21 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 25 21:26 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 26 00:18 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 26 03:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 26 06:22 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 26 09:21 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 26 12:17 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 26 15:19 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 26 18:19 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 26 21:22 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 27 00:21 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 27 03:18 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 27 06:18 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 27 09:19 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 27 12:19 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 27 15:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 27 18:14 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 27 21:15 ICT: AI Studio prepaid not re-checked this refresh; keeping Dec 27 18:14 ICT reading of ₫112,271",
-        "Dec 28 00:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 28 03:21 ICT: AI Studio prepaid not re-checked this refresh (browser session could not continue after the OpenAI billing read); keeping Dec 28 00:15 ICT reading of ₫112,271",
-        "Dec 28 06:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 28 09:23 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 28 12:16 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 28 15:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 28 18:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 28 21:31 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 29 00:16 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 29 03:21 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 29 06:13 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 29 09:16 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 29 12:16 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 29 15:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 29 18:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 29 21:23 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 30 00:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 30 03:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 30 06:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 30 09:21 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 30 12:20 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 30 15:22 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 30 18:15 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 30 21:27 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 31 00:23 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 31 03:17 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 31 06:16 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)",
-        "Dec 31 09:22 ICT: AI Studio prepaid not re-read this refresh; keeping Dec 31 06:16 ICT reading: Credit balance ₫112,271",
-        "Dec 31 12:25 ICT: AI Studio Payments → Credit balance ₫112,271 (prepay ₫150,000 on Nov 2, auto-reload off; ₫198.98K eligible GCP credits)"
-      ],
+      "notes": [],
       "source": "Google AI Studio billing",
       "checkedAt": "2026-12-31T12:25:00+07:00",
       "history": [
@@ -2538,141 +1504,7 @@ summary::-webkit-details-marker { display: none; }
       "left": 198977.03,
       "cap": 258346,
       "expires": "2027-12-03",
-      "notes": [
-        "Google Developer Program premium benefit (AI Pro)",
-        "Started Nov 2, 2026 · monthly AI Pro credit, applies across Google Cloud + Maps",
-        "Dec 14 21:20 ICT: Dev Program grant Dec 2: ₫219,633.52 of ₫258,346 (85%); Nov 2 grant used 0%",
-        "Dec 15 00:20 ICT: Dec 2 monthly benefit ₫219,633.52 of ₫258,346 (85%) · expires Dec 3, 2027",
-        "Dec 15 03:20 ICT: Dec 2 monthly benefit ₫219,633.52 of ₫258,346 (85%) · expires Dec 3, 2027",
-        "Dec 15 06:30 ICT: Dec 2 monthly benefit ₫219,633.52 of ₫258,346 (85%) · expires Dec 3, 2027",
-        "Dec 15 09:25 ICT: Dec 2 monthly benefit ₫219,633.52 of ₫258,346 (85%) · expires Dec 3, 2027",
-        "Dec 15 12:15 ICT: billing pages failed to load (timeouts) · kept previous reading from 2026-12-15 09:25 ICT",
-        "Dec 15 15:13 ICT: Dec 2 monthly benefit ₫205,128.63 of ₫258,346 (79%) · expires Dec 3, 2027",
-        "Dec 15 18:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 16 00:16 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 16 09:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 16 12:20 ICT: not re-checked this refresh (browser unavailable); keeping Dec 16 09:20 ICT reading",
-        "Dec 16 15:17 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 16 18:18 ICT: not re-checked this refresh (browser unavailable); keeping Dec 16 15:17 ICT reading",
-        "Dec 16 21:18 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 17 00:13 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 17 03:17 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 17 06:16 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 17 09:22 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 17 12:18 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 17 15:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 17 18:24 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 17 21:17 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 18 00:17 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 18 03:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 18 06:12 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 18 09:25 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 18 12:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 18 15:27 ICT: not re-checked (Google Cloud Console Credits page timed out); last reading kept.",
-        "Dec 18 18:17 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 18 21:16 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 19 00:17 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 19 03:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 19 06:17 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 19 09:16 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 19 12:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 19 15:19 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 19 18:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 19 21:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 20 00:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 20 03:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 20 06:25 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 20 09:22 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 20 12:19 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 20 15:19 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 20 18:14 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 20 21:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 21 00:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 21 03:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 21 06:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 21 09:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 21 12:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 21 15:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 21 18:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 21 21:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 22 00:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 22 03:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 22 06:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 22 09:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 22 12:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 22 15:15 ICT: not re-checked this refresh (browser session unavailable); keeping Dec 22 12:15 ICT reading ₫198,977.03",
-        "Dec 22 18:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 22 21:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 23 00:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 23 03:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 23 06:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 23 09:15 ICT: Cloud Console credits not re-checked this refresh (browser session unavailable after the Anthropic read); keeping Dec 23 06:15 ICT reading",
-        "Dec 23 12:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 23 15:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 23 18:14 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 23 21:28 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 24 00:17 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 24 03:16 ICT: not re-checked this refresh (browser unavailable); keeping Dec 24 00:17 ICT reading",
-        "Dec 24 06:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 24 09:13 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 24 12:17 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 24 15:15 ICT: Cloud Console credits not re-checked this refresh (browser session locked); keeping Dec 24 12:17 ICT reading ₫198,977.03",
-        "Dec 24 18:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 24 21:21 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 25 00:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 25 03:18 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 25 06:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 25 09:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 25 12:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 25 15:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 25 18:21 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 25 21:26 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 26 00:18 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 26 03:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 26 06:22 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 26 09:21 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 26 12:17 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 26 15:19 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 26 18:19 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 26 21:22 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 27 00:21 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 27 03:18 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 27 06:18 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 27 09:19 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 27 12:19 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 27 15:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 27 18:14 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 27 21:15 ICT: Developer Program not re-checked this refresh; keeping Dec 27 18:14 ICT reading of ₫198,977.03",
-        "Dec 28 00:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 28 03:21 ICT: Developer Program not re-checked this refresh (browser session could not continue after the OpenAI billing read); keeping Dec 28 00:15 ICT reading of ₫198,977.03",
-        "Dec 28 06:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 28 09:23 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 28 12:16 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 28 15:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 28 18:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 28 21:31 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 29 00:16 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 29 03:21 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 29 06:13 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 29 09:16 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 29 12:16 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 29 15:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 29 18:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 29 21:23 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 30 00:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 30 03:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 30 06:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 30 09:21 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 30 12:20 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 30 15:22 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 30 18:15 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 30 21:27 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 31 00:23 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 31 03:18 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 31 06:16 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027",
-        "Dec 31 09:22 ICT: Developer Program credit not re-read this refresh; keeping Dec 31 06:16 ICT reading: ₫198,977.03 of ₫258,346",
-        "Dec 31 12:25 ICT: Dec 2 monthly benefit ₫198,977.03 of ₫258,346 (77%) · expires Dec 3, 2027"
-      ],
+      "notes": [],
       "source": "Google Developer Program",
       "checkedAt": "2026-12-31T12:25:00+07:00",
       "history": [
@@ -2892,142 +1724,7 @@ summary::-webkit-details-marker { display: none; }
       "left": 7754701,
       "cap": 7754701,
       "expires": "2027-02-02",
-      "notes": [
-        "Google Cloud Free Trial (~300 USD) · only some Cloud services (per free-trial terms)",
-        "Started Nov 3, 2026 · prior Free Trial expired Nov 3, 2026",
-        "Billing account: My Billing Account",
-        "Dec 14 21:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%)",
-        "Dec 15 00:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 15 03:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 15 06:30 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 15 09:25 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 15 12:15 ICT: billing pages failed to load (timeouts) · kept previous reading from 2026-12-15 09:25 ICT",
-        "Dec 15 15:13 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 15 18:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 16 00:16 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 16 09:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 16 12:20 ICT: not re-checked this refresh (browser unavailable); keeping Dec 16 09:20 ICT reading",
-        "Dec 16 15:17 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 16 18:18 ICT: not re-checked this refresh (browser unavailable); keeping Dec 16 15:17 ICT reading",
-        "Dec 16 21:18 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 17 00:13 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 17 03:17 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 17 06:16 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 17 09:22 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 17 12:18 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 17 15:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 17 18:24 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 17 21:17 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 18 00:17 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 18 03:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 18 06:12 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 18 09:25 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 18 12:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 18 15:27 ICT: not re-checked (Google Cloud Console Credits page timed out); last reading kept.",
-        "Dec 18 18:17 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 18 21:16 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 19 00:17 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 19 03:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 19 06:17 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 19 09:16 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 19 12:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 19 15:19 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 19 18:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 19 21:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 20 00:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 20 03:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 20 06:25 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 20 09:22 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 20 12:19 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 20 15:19 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 20 18:14 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 20 21:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 21 00:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 21 03:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 21 06:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 21 09:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 21 12:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 21 15:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 21 18:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 21 21:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 22 00:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 22 03:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 22 06:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 22 09:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 22 12:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 22 15:15 ICT: not re-checked this refresh (browser session unavailable); keeping Dec 22 12:15 ICT reading ₫7,754,701",
-        "Dec 22 18:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 22 21:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 23 00:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 23 03:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 23 06:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 23 09:15 ICT: Cloud Console credits not re-checked this refresh (browser session unavailable after the Anthropic read); keeping Dec 23 06:15 ICT reading",
-        "Dec 23 12:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 23 15:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 23 18:14 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 23 21:28 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 24 00:17 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 24 03:16 ICT: not re-checked this refresh (browser unavailable); keeping Dec 24 00:17 ICT reading",
-        "Dec 24 06:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 24 09:13 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 24 12:17 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 24 15:15 ICT: Cloud Console credits not re-checked this refresh (browser session locked); keeping Dec 24 12:17 ICT reading ₫7,754,701",
-        "Dec 24 18:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 24 21:21 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 25 00:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 25 03:18 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 25 06:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 25 09:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 25 12:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 25 15:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 25 18:21 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 25 21:26 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 26 00:18 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 26 03:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 26 06:22 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 26 09:21 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 26 12:17 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 26 15:19 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 26 18:19 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 26 21:22 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 27 00:21 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 27 03:18 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 27 06:18 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 27 09:19 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 27 12:19 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 27 15:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 27 18:14 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 27 21:15 ICT: Cloud Free Trial not re-checked this refresh; keeping Dec 27 18:14 ICT reading of ₫7,754,701",
-        "Dec 28 00:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 28 03:21 ICT: Cloud Free Trial not re-checked this refresh (browser session could not continue after the OpenAI billing read); keeping Dec 28 00:15 ICT reading of ₫7,754,701",
-        "Dec 28 06:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 28 09:23 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 28 12:16 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 28 15:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 28 18:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 28 21:31 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 29 00:16 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 29 03:21 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 29 06:13 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 29 09:16 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 29 12:16 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 29 15:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 29 18:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 29 21:23 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 30 00:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 30 03:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 30 06:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 30 09:21 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 30 12:20 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 30 15:22 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 30 18:15 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 30 21:27 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 31 00:23 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 31 03:18 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 31 06:16 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027",
-        "Dec 31 09:22 ICT: Cloud Free Trial credit not re-read this refresh; keeping Dec 31 06:16 ICT reading: Welcome credit ₫7,754,701",
-        "Dec 31 12:25 ICT: Welcome credit ₫7,754,701 of ₫7,754,701 (100%) · valid to Feb 2, 2027"
-      ],
+      "notes": [],
       "source": "Google Cloud billing",
       "checkedAt": "2026-12-31T12:25:00+07:00",
       "history": [
@@ -3260,20 +1957,13 @@ summary::-webkit-details-marker { display: none; }
           "source": "SpaceXSI email Nov 9, 2026 14:46 (Asia/Bangkok)"
         }
       ],
-      "notes": [
-        "Weekly limit (Super plan) · shared with other apps on the plan · last reset Dec 31 08:55; next Jan 7 08:55 · usage report says 0.2% used",
-        "Extra credit is separate from the Super plan and the weekly limit; the remaining balance is shown on this card (also in Grok Bot › Settings › Usage & Billing)",
-        "Logo: Grok Bot monogram (no official SVG)"
-      ],
+      "notes": [],
       "source": "Grok Bot usage settings",
       "checkedAt": "2026-12-31T12:25:00+07:00"
     }
   ],
   "deadlines": [],
-  "extraSources": [
-    "Anthropic API key on the box: NHTuan-2026-12, created 30 Nov 2026, no expiry",
-    "Logos: simple-icons Anthropic, OpenAI, Google Gemini, X; Grok Bot custom monogram"
-  ]
+  "extraSources": []
 }
 /* DATA:END */;</script>
 
@@ -4519,12 +3209,195 @@ summary::-webkit-details-marker { display: none; }
     </section>`;
   }
 
+  /* Compact layout (Dec 31, 2026): one tight row per plan / credit, key facts only. */
+  function cSyncView(m) {
+    const d = m.data, f = m.fresh;
+    const nextDays = localOrdinal(f.next, d) - localOrdinal(m.now, d);
+    const nextDate = nextDays === 0 ? "" : nextDays === 1 ? "tomorrow " :
+      dateLabel(localYmd(f.next, d), m.now, d) + " ";
+    return html`<div class="sync c-sync">
+      <div class="sync-line">
+        <span class="sync-state ${f.tone}"><i class="dot" aria-hidden="true"></i>${f.title}</span>
+        <span>· Updated ${shortStamp(f.updated, m.now, d)}</span>
+        <span>· Next ${nextDate}${clockLabel(f.next, d, false)}</span>
+        ${f.stale ? html`<span class="warn">· ${f.missed} missed (first ${shortStamp(f.expected, m.now, d)})</span>` : ""}
+        ${f.due ? html`<span>· Within ${d.rules.staleGraceMinutes}m grace</span>` : ""}
+      </div>
+    </div>`;
+  }
+
+  function cSummaryView(m) {
+    const d = m.data;
+    const usableUsd = d.fx.usdVnd > 0 ? m.usableVnd / d.fx.usdVnd : 0;
+    const liveCount = m.credits.filter(c => c.live).length;
+    const next = m.nextCharges, first = next[0];
+    const same = first && next.every(s => s.price.currency === first.price.currency);
+    const charge = !first ? "" : same
+      ? money(first.price.currency, sum(next, s => s.price.amount))
+      : roundedVnd(sum(next, s => s.vnd));
+    const u = m.usage[0];
+    return html`<section class="c-summary" aria-label="Summary">
+      <a class="c-stat" href="#credits">
+        <span class="c-stat-label">Usable API credit</span>
+        <b class="c-stat-value money">≈ ${money("USD", usableUsd)}</b>
+        <span class="c-stat-sub">${roundedVnd(m.usableVnd)} · ${liveCount} active</span>
+      </a>
+      ${first ? html`<a class="c-stat c-stat-next" href="#plan-${first.id}">
+        <span class="c-stat-label">Next charge · ${first.countdown || first.date}</span>
+        <b class="c-stat-value money">${charge}</b>
+        <span class="c-stat-sub">${next.map(s => s.name).join(" + ")} · ${first.date} · ${nextChargeCardLabel(next, d)}</span>
+      </a>` : html`<div class="c-stat c-stat-next">
+        <span class="c-stat-label">Next charge</span>
+        <b class="c-stat-value">None</b>
+        <span class="c-stat-sub">No future auto-charge</span>
+      </div>`}
+      ${u ? html`<a class="c-stat" href="#usage-${u.id}">
+        <span class="c-stat-label">Grok Bot weekly</span>
+        <b class="c-stat-value money">${number(u.usedPct, 1)}% <small>used</small></b>
+        <span class="c-stat-sub">${u.resetPassed ? "Reset passed" : "Resets " + shortStamp(u.resetMs, m.now, d)}${own(u, "extraCreditUsd") ? " · extra " + money("USD", u.extraCreditUsd) : ""}</span>
+      </a>` : ""}
+    </section>`;
+  }
+
+  function cAttentionView(m) {
+    if (!m.attention.length) return "";
+    return html`<ul class="c-attention">${m.attention.map(item => html`<li>
+      <a href="${item.href}"><b>${item.title}</b> · ${item.copy}</a>
+    </li>`)}</ul>`;
+  }
+
+  const cNotes = notes => notes.length
+    ? html`<ul class="c-notes">${notes.map(note => html`<li>${note}</li>`)}</ul>` : "";
+
+  function cPlanRow(s, m) {
+    const d = m.data;
+    const tone = s.days < 0 ? "bad" : s.urgent ? "warn" : "";
+    return html`<li class="c-row${brandCls(s.logo)}" id="plan-${s.id}">
+      ${logoView(s.logo)}
+      <div class="c-main">
+        <div class="c-line">
+          <span class="c-name">${s.name}</span>
+          <span class="c-amt money">${money(s.price.currency, s.price.amount)}<small>/mo</small></span>
+        </div>
+        <div class="c-line c-sub">
+          <span class="${tone}">${s.days < 0 ? "Date passed · confirm" : !s.autoRenew ? "Auto-renewal off · " + s.date :
+            "Renews " + s.date + (s.countdown ? " · " + s.countdown.toLowerCase() : "")}</span>
+          <span class="c-right">${s.price.currency === "USD" ? roundedVnd(s.vnd) + " · " : ""}${planCardName(s, d).replace("Visa •••• ", "Visa ")}${s.via ? " · " + s.via : ""}</span>
+        </div>
+        ${cNotes(s.notes)}
+      </div>
+    </li>`;
+  }
+
+  function cPlansView(m) {
+    const totalLabel = m.monthlyUsd ? roundedVnd(m.monthlyVnd) : vnd(m.monthlyVnd);
+    return html`<section class="section c-section" id="plans" aria-labelledby="plans-heading">
+      <div class="section-heading">
+        <h2 id="plans-heading">Subscriptions</h2>
+        <span>${m.subscriptions.length} plans · ${totalLabel}/mo</span>
+      </div>
+      ${m.subscriptions.length
+        ? html`<ul class="c-list">${m.subscriptions.map(s => cPlanRow(s, m))}</ul>`
+        : html`<p class="empty">No subscriptions recorded.</p>`}
+    </section>`;
+  }
+
+  function cCreditRow(c, m) {
+    const d = m.data;
+    const capPct = c.cap !== null && c.cap > 0 ? Math.min(100, Math.max(0, (c.left / c.cap) * 100)) : null;
+    const tone = c.expired && c.counted ? "bad" : c.tone === "danger" ? "bad" : c.tone === "warning" ? "warn" : "";
+    return html`<li class="c-row${brandCls(c.logo)} ${c.tone}${!c.counted ? " restricted" : ""}" id="credit-${c.id}">
+      ${logoView(c.logo)}
+      <div class="c-main">
+        <div class="c-line">
+          <span class="c-name">${c.name}</span>
+          <span class="c-amt money">${money(c.currency, c.left)}</span>
+        </div>
+        <div class="c-line c-sub">
+          <span class="${tone}">${c.expired ? "Expired " : "Expires "}${c.date}${!c.expired && c.countdown ? " · " + c.countdown.toLowerCase() : ""}</span>
+          <span class="c-right">${capPct !== null ? number(capPct, 0) + "% of " + money(c.currency, c.cap) : ""}${capPct !== null && c.currency === "USD" ? " · " : ""}${c.currency === "USD" ? roundedVnd(c.vnd) : ""}</span>
+        </div>
+        ${capPct !== null ? html`<div class="track c-track ${c.tone}" aria-hidden="true"><i style="width:${capPct.toFixed(1)}%"></i></div>` : ""}
+        ${c.old && c.counted && !c.expired ? html`<p class="c-flag warn">Not re-checked since ${shortStamp(Date.parse(c.checkedAt), m.now, d)}</p>` : ""}
+        ${cNotes(c.notes)}
+      </div>
+    </li>`;
+  }
+
+  function cCreditsView(m) {
+    const d = m.data;
+    return html`<section class="section c-section" id="credits" aria-labelledby="credits-heading">
+      <div class="section-heading">
+        <h2 id="credits-heading">API credits</h2>
+        <span>${m.credits.filter(c => c.live).length} active · ${roundedVnd(m.usableVnd)}</span>
+      </div>
+      ${Object.keys(d.creditClasses).map(key => {
+        const cls = d.creditClasses[key];
+        const rows = m.credits.filter(c => c.class === key);
+        if (!rows.length) return "";
+        return html`
+          ${!cls.counted ? html`<h3 class="group-heading">${cls.title}</h3>` : ""}
+          <ul class="c-list">${rows.map(c => cCreditRow(c, m))}</ul>`;
+      })}
+      ${!m.credits.length ? html`<p class="empty">No credit balances recorded.</p>` : ""}
+    </section>`;
+  }
+
+  function cUsageView(u, m) {
+    const d = m.data;
+    return html`<article class="c-row c-usage${brandCls(u.logo)}" id="usage-${u.id}">
+      ${logoView(u.logo)}
+      <div class="c-main">
+        <div class="c-line">
+          <span class="c-name">${u.name}</span>
+          <span class="c-amt usage-amount">${number(u.usedPct, 1)}% <small>${u.resetPassed ? "last used" : "used"}</small></span>
+        </div>
+        <div class="track c-track ${u.resetPassed ? "passed" : u.near ? "warning" : ""}"
+          role="progressbar" aria-label="${u.name}: recorded percentage used"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="${u.usedPct}"
+          aria-valuetext="${number(u.usedPct, 1)}% used${u.resetPassed ? "; reset time passed, awaiting a new reading" : ""}">
+          <i style="width:${u.usedPct}%"></i>
+        </div>
+        <div class="c-line c-sub">
+          <span class="${u.resetPassed || u.near ? "warn" : ""}">${u.resetPassed ? "Reset time passed · awaiting new reading" : "Resets " + shortStamp(u.resetMs, m.now, d) + " · in " + relative(u.resetMs - m.now)}</span>
+        </div>
+        ${own(u, "extraCreditUsd") ? html`<div class="c-line c-sub"><span><b class="money">Extra credit left ${money("USD", u.extraCreditUsd)}</b> · ${roundedVnd(u.extraCreditUsd * d.fx.usdVnd)}</span></div>` : ""}
+        ${cNotes(u.notes)}
+      </div>
+    </article>`;
+  }
+
+  function cUsageSection(m) {
+    return html`<section class="section c-section" aria-labelledby="usage-heading">
+      <div class="section-heading">
+        <h2 id="usage-heading">Weekly usage limit</h2>
+      </div>
+      ${m.usage.length ? html`<div class="c-list">${m.usage.map(u => cUsageView(u, m))}</div>`
+        : html`<p class="empty">No usage limit recorded.</p>`}
+    </section>`;
+  }
+
+  function cDeadlinesView(m) {
+    if (!m.deadlines.length) return "";
+    return html`<section class="section c-section" id="deadlines" aria-labelledby="deadlines-heading">
+      <div class="section-heading">
+        <h2 id="deadlines-heading">Other dates</h2>
+      </div>
+      <ul class="c-list">${m.deadlines.map(item => html`<li class="c-row${brandCls(item.logo)}" id="deadline-${item.id}">
+        ${logoView(item.logo)}
+        <div class="c-main">
+          <div class="c-line"><span class="c-name">${item.name}</span><span class="c-right ${item.days < 0 ? "bad" : item.urgent ? "warn" : ""}">${item.displayDate}${item.countdown ? " · " + item.countdown : ""}</span></div>
+          ${item.note ? html`<p class="c-sub">${item.note}</p>` : ""}
+        </div>
+      </li>`)}</ul>
+    </section>`;
+  }
+
   function pageView(m, ui) {
     logoSeq = 0;
     const monthlyTotalText = m.monthlyUsd ? roundedVnd(m.monthlyVnd) : vnd(m.monthlyVnd);
-    const att = attentionView(m, ui);
     return html`
-      <div class="topbar" id="top">
+      <div class="topbar c-topbar" id="top">
         <header class="header">
           <div class="title-cluster">
             <h1>AI Subscription</h1>
@@ -4536,46 +3409,28 @@ summary::-webkit-details-marker { display: none; }
           </div>
           <div class="header-actions">${refreshButton(ui)}</div>
         </header>
-        ${freshnessView(m)}
+        ${cSyncView(m)}
       </div>
 
       ${ui.network ? html`<p class="network ${ui.networkError ? "error" : ""}" role="status">${ui.network}</p>` : ""}
 
-      <main>
-        ${metricsView(m)}
-
-        <div class="alerts-strip ${att ? "two" : ""}">
-          ${riskView(m)}
-          ${att}
-        </div>
-
-        <div class="dash-grid">
-          <div class="dash-left">
-            <div class="dash-col col-plans">
-              ${subscriptionsView(m, ui)}
-            </div>
-            <div class="dash-col col-usage">
-              <section class="section" aria-labelledby="usage-heading">
-                <div class="section-heading">
-                  <h2 id="usage-heading">Weekly usage limit</h2>
-                  <span>${m.usage.length} quota</span>
-                </div>
-                ${m.usage.map(u => usageView(u, m, ui))}
-                ${!m.usage.length ? html`<p class="empty">No usage limit recorded.</p>` : ""}
-              </section>
-            </div>
-            <div class="dash-col col-deadlines">
-              ${deadlinesView(m, ui)}
-            </div>
+      <main class="c-main-grid">
+        ${cSummaryView(m)}
+        ${cAttentionView(m)}
+        <div class="c-cols">
+          <div class="c-col">
+            ${cPlansView(m)}
+            ${cUsageSection(m)}
+            ${cDeadlinesView(m)}
           </div>
-          <div class="dash-col col-credits">
-            ${creditsView(m, ui)}
+          <div class="c-col">
+            ${cCreditsView(m)}
           </div>
         </div>
-
-        ${recordsView(m, ui)}
+        <p class="c-foot muted">Recorded balances, not live · 1 USD = ${vnd(m.data.fx.usdVnd)} · <a href="#top">Back to top ↑</a></p>
       </main>`;
   }
+
   function errorView(errors) {
     return html`<header class="header"><h1>AI Subscription</h1></header>
       <section class="error-card" role="alert">
@@ -4793,17 +3648,25 @@ summary::-webkit-details-marker { display: none; }
     });
     test("top-up purchase totals", () => baseline().usage.every(u =>
       close(u.topUpTotal, u.topUps.reduce((a, t) => a + t.usd, 0))));
-    test("all top-up sources rendered", () => {
-      const content = rendered().textContent;
-      return data.usageLimits.every(u => u.topUps.every(t =>
-        content.includes(t.ref) && content.includes(t.source)));
-    });
-    test("every DATA field rendered exactly", () => {
+    test("top-up purchases recorded with references", () =>
+      data.usageLimits.every(u => u.topUps.every(t => text(t.ref) && text(t.source) && validDay(t.date))));
+    test("every item rendered with its key facts", () => {
       const holder = rendered();
-      const rows = new Map(Array.from(holder.querySelectorAll("[data-field]")).map(row =>
-        [row.getAttribute("data-field"), row.querySelector("td").textContent]));
-      const fields = flattenData(data);
-      return rows.size === fields.length && fields.every(f => rows.get(f.path) === f.value);
+      const plans = data.subscriptions.every(s => {
+        const el = holder.querySelector("#plan-" + s.id);
+        return el && el.textContent.includes(s.name) && el.textContent.includes(money(s.price.currency, s.price.amount));
+      });
+      const credits = data.credits.every(c => {
+        const el = holder.querySelector("#credit-" + c.id);
+        return el && el.textContent.includes(c.name) && el.textContent.includes(money(c.currency, c.left));
+      });
+      const usage = data.usageLimits.every(u => !!holder.querySelector("#usage-" + u.id));
+      return plans && credits && usage;
+    });
+    test("expired or empty credit rows are not listed", () => {
+      const holder = rendered();
+      return !holder.querySelector("#credit-anthropic-nov") && !holder.querySelector("#credit-openai") &&
+        data.credits.every(c => c.left > 0);
     });
     test("HTML data escaping", () => {
       const payload = '<img src=x onerror="alert(1)">';
